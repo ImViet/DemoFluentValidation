@@ -1,5 +1,4 @@
-﻿using DemoFluentValidation.Model;
-using Microsoft.AspNetCore.Http;
+using DemoFluentValidation.Model;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DemoFluentValidation.Controllers
@@ -8,12 +7,12 @@ namespace DemoFluentValidation.Controllers
     [ApiController]
     public class UserController : ControllerBase
     {
-        private readonly List<LoginRequest> listUser = new List<LoginRequest>()
+        private static readonly List<LoginRequest> listUser = new()
         {
             new LoginRequest {UserName = "abc", Password="123456"},
             new LoginRequest {UserName = "xyz", Password="987654"},
         };
-        private readonly List<RegisterRequest> listRegister = new List<RegisterRequest>();
+        private static readonly List<RegisterRequest> listRegister = new();
 
         [HttpPost]
         public ActionResult Login([FromForm]LoginRequest request)
